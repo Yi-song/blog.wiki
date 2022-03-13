@@ -146,7 +146,8 @@ class Solution {
 思路
 利用哈希表的查询特点，考虑构建 原链表节点 和 新链表对应节点 的键值对映射关系，再遍历构建新链表各节点的 next 和 random 引用指向即可。
 # 6、数组中的重复数字
-`java class Solution {
+``` java
+class Solution {
     public int findRepeatNumber(int[] nums) {
         int i = 0;
         while(i < nums.length) {
@@ -162,4 +163,5 @@ class Solution {
         }
         return -1;
     }
-}`
+}
+```
