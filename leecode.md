@@ -180,7 +180,22 @@ class Solution {
 # 8、0～n-1 中缺失的数字
 题目:一个长度为n-1的递增排序数组中的所有数字都是唯一的，并且每个数字都在范围0～n-1之内。在范围0～n-1内的n个数字中有且只有一个数字不在该数组中，请找出这个数字
 ``` java
+class Solution {
+    public int missingNumber(int[] nums) {
+        int i = 0, j = nums.length - 1;
+        while(i <= j) {
+            int m = (i + j) / 2;
+            if(nums[m] == m) i = m + 1;
+            else j = m - 1;
+        }
+        return i;
+    }
+}
 
+作者：jyd
+链接：https://leetcode-cn.com/problems/que-shi-de-shu-zi-lcof/solution/mian-shi-ti-53-ii-0n-1zhong-que-shi-de-shu-zi-er-f/
+来源：力扣（LeetCode）
+著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。
 ```
 思路一：自己首先想到的是采用累加法计算0~n的和，在去减去数组中所有值，剩下的就是所求结果。时间复杂度o(n),空间复杂度o(1).
 思路二：**排序数组中的搜索问题，首先想到 `二分法` 解决**
@@ -188,4 +203,5 @@ class Solution {
 左子数组： nums[i]  = i
 右子数组： nums[i] != i 
 缺失的数字等于 “右子数组的首位元素” 对应的索引；因此考虑使用二分法查找 “右子数组的首位元素”
-<img width="478" alt="image" src="https://user-images.githubusercontent.com/53039828/160267328-e7e756b6-20fa-4f66-9c4d-3cf6b4cd6c16.png">
+
+<img width="489" alt="image" src="https://user-images.githubusercontent.com/53039828/160267350-a4d5e68d-a254-4beb-98df-96fe507fb781.png">
