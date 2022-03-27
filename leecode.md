@@ -191,11 +191,6 @@ class Solution {
         return i;
     }
 }
-
-作者：jyd
-链接：https://leetcode-cn.com/problems/que-shi-de-shu-zi-lcof/solution/mian-shi-ti-53-ii-0n-1zhong-que-shi-de-shu-zi-er-f/
-来源：力扣（LeetCode）
-著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。
 ```
 思路一：自己首先想到的是采用累加法计算0~n的和，在去减去数组中所有值，剩下的就是所求结果。时间复杂度o(n),空间复杂度o(1).
 思路二：**排序数组中的搜索问题，首先想到 `二分法` 解决**
