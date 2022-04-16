@@ -201,6 +201,7 @@ class Solution {
 缺失的数字等于 “右子数组的首位元素” 对应的索引；因此考虑使用二分法查找 “右子数组的首位元素”
 
 <img width="489" alt="image" src="https://user-images.githubusercontent.com/53039828/160267350-a4d5e68d-a254-4beb-98df-96fe507fb781.png">
+
 # 9、爬楼梯
 题目：假设你正在爬楼梯。需要 n 阶你才能到达楼顶。每次你可以爬 1 或 2 个台阶。你有多少种不同的方法可以爬到楼顶呢？
 ``` java
