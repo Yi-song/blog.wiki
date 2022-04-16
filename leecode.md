@@ -78,8 +78,47 @@ class Solution {
 
 ## 2.1 两数之和
 
-题目：将一个数组中两个数相加得目标数的所有组合都找出来:注意这里是将所有的组合都找出来；
+题目：将一个数组中两个数相加得目标数的组合都找出来，返回下标。
 
+``` java
+//思路一：双重循环暴力求解
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+        int[] result = new int[2];
+        for(int i = 0; i<nums.length;i++){
+            for(int j = i+1;j<nums.length;j++){
+                if(nums[i] + nums[j] == target){
+                    result[0] = i;
+                    result[i] = j;
+                    return result;
+                }
+            }
+        }
+    }
+}
+//思路二：
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+        int[] result = new int[2];
+        Map<Integer,Integer> map = new HashMap<>();
+        for(int i = 0; i<nums.length;i++){
+            int partOfTarget = target - nums[i];
+            if(map.get(partOfTarget)!=null){
+                result[0] = i;
+                result[1] = map.get(partOfTarget);
+                return result;
+            }
+            map.put(nums[i],i);
+        }
+        return result;
+    }
+}
+
+
+```
+
+思路一：双指针的暴力解法，循环内套循环，
+思路二：我们来分析暴力解法，看一下是否有优化的地方，首先我们外层遍历的循环体中，每拿到一个数字，都要再遍历一次数组，内层遍历的目的就是拿到两个值相加为target。我们可以想办法将内层遍历的时间复杂度o(n)，降为o(1),老思路，空间换时间，我们增加一个HashMap，在遍历的过程中，将已经遍历过去的数值和其对应的下标存入map，这样，后面的遍历就可以直接从map中拿。
 
 
 
