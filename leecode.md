@@ -1,4 +1,5 @@
 
+
 # 1、两个栈实现队列
 题目：利用栈的push()与pop()实现队列的add()与remove()
 ``` java
@@ -200,3 +201,51 @@ class Solution {
 缺失的数字等于 “右子数组的首位元素” 对应的索引；因此考虑使用二分法查找 “右子数组的首位元素”
 
 <img width="489" alt="image" src="https://user-images.githubusercontent.com/53039828/160267350-a4d5e68d-a254-4beb-98df-96fe507fb781.png">
+# 9、爬楼梯
+题目：假设你正在爬楼梯。需要 n 阶你才能到达楼顶。每次你可以爬 1 或 2 个台阶。你有多少种不同的方法可以爬到楼顶呢？
+``` java
+//思路一递归代码
+class Solution {
+    public int climbStairs(int n) {
+        if(n == 1){
+            return 1;
+        }
+        if(n == 2){
+            return 2;
+        }
+        return climbStairs(n-1) + climbStairs(n-2);
+    }
+}
+
+//思路二，基于递归，将已经计算过的函数，存入hashmap。
+class Solution {
+
+    public HashMap<Integer,Integer> map = new HashMap<>();
+
+    public int climbStairs(int n) {
+        //首先从map中取，有就返回
+        if(map.get(n)!=null){
+            return map.get(n);
+        }
+        if(n == 1){
+            map.put(1,1);
+            return 1;
+        }
+        if(n == 2){
+            map.put(2,2);
+            return 2;
+        }
+        //计算结果
+        int result = climbStairs(n-1) + climbStairs(n-2);
+        //结果存入map
+        map.put(n,result);
+        return result;
+    }
+}
+```
+思路一：
+按照递归的思想：一个父问题可以拆成多个子问题且父子问题的解法相同，父问题是：n个台阶有多少种走法；假设我们第一步是爬1，那剩下的台阶的走法又回到了父问题；假设我们第一步是爬2，那剩下台阶的走法也又回到了父问题；爬1的总走法和爬2的总走法加起来就是父问题的总走法了。而子问题爬1和爬2有可以继续拆下去。当台阶拆到只剩两个时，就剩下两种走法，当台阶拆到只剩下1个时，就剩下一种走法。
+思路二：
+按照递归的思想去实现的代码放到leecode去执行会发现超时，这就是递归的弊端之一，存在重复计算的问题，以6个台阶为例，如下图：
+<img width="417" alt="image" src="https://user-images.githubusercontent.com/53039828/163659652-5532ec12-d3cb-45d4-83de-c62059b175ee.png">
+在你计算f(6)时，需要计算f(4)、f(5),计算f(5)时需要计算f(3)和f(4),图中标注颜色的部分就是重复计算的部分。我们可以针对存在重复计算的问题，采用空间换时间的策略，利用一下HashMap将已经计算过的存入，这样下次就不需要再次计算。
