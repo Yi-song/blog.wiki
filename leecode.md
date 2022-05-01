@@ -134,7 +134,7 @@ class Solution {
         Arrays.sort(nums1);
     }
 }
-//思路二：双指针
+//思路二：双指针+正序
 class Solution {
     public void merge(int[] nums1, int m, int[] nums2, int n) {
         int k = m+n;
@@ -157,12 +157,33 @@ class Solution {
         }
     }
 }
+//思路三：双指针+倒叙
+class Solution {
+   public void merge(int[] nums1, int m, int[] nums2, int n) {
+        int k = m+n;
+        int cursor1 = m-1;
+        int cursor2 = n-1;
+        for (int i = k-1; i >= 0; i--) {
+            if (cursor1<0){
+                nums1[i] = nums2[cursor2--];
+            }else if(cursor2<0){
+                nums1[i] = nums1[cursor1--];
+            }else if(nums1[cursor1] > nums2[cursor2]){
+                nums1[i] = nums1[cursor1--];
+            }else {
+                nums1[i] = nums2[cursor2--];
+            }
+        }
+    }
+}
 ```
 思路一：利用快速排序算法
 思路二：
 ![image](https://user-images.githubusercontent.com/53039828/166091898-cff9e3df-3a99-4706-b0cf-f38972e883d0.png)
 利用双指针的思路：两个指针分别指向两个数组起始处，比较两个指针处的值，较小的值移到临时数组中，并把指针往后移动一个。
-
+思路三：
+![image](https://user-images.githubusercontent.com/53039828/166135996-08fc3426-b8ff-416a-af42-f184748a1b8b.png)
+基于思路二，其时间和空间复杂度是O(m+n),因为开辟了额外的空间，考虑优化空间复杂度，既然要求不再使用额外的空间，肯定是基于目前提供的空间，那就是nums1数组存在着后半部分的剩余空间，怎么才能利用后半部分呢？我们考虑还是还是利用双指针的方法，只不过这次我们采用倒叙的方式，把大的拿出来，从nums1数组的最后开始放。这样就能保证：即利用了nums1的空间，又不会丢失nums1的前半部分数据。
 
 
 
