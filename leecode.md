@@ -135,13 +135,33 @@ class Solution {
     }
 }
 //思路二：双指针
-
+class Solution {
+    public void merge(int[] nums1, int m, int[] nums2, int n) {
+        int k = m+n;
+        int[] temp = new int[k];
+        int cursor1 = 0;
+        int cursor2 = 0;
+        for (int i = 0; i < k; i++) {
+            if (cursor1>=m){//当指针1大于元素个数时，将另外一个数组的值依次放入临时数组
+                temp[i] = nums2[cursor2++];
+            }else if(cursor2>=n){//当指针2大于元素个数时，将另外一个数组的值依次放入临时数组
+                temp[i] = nums1[cursor1++];
+            }else if(nums1[cursor1] < nums2[cursor2]){
+                temp[i] = nums1[cursor1++];
+            }else {
+                temp[i] = nums2[cursor2++];
+            }
+        }
+        for (int j = 0; j < k; j++) {
+            nums1[j] = temp[j];
+        }
+    }
+}
 ```
 思路一：利用快速排序算法
 思路二：
 ![image](https://user-images.githubusercontent.com/53039828/166091898-cff9e3df-3a99-4706-b0cf-f38972e883d0.png)
 利用双指针的思路：两个指针分别指向两个数组起始处，比较两个指针处的值，较小的值移到临时数组中，并把指针往后移动一个。
-
 
 
 
