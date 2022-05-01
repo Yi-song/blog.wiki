@@ -188,7 +188,43 @@ class Solution {
 
 ## 2.3 移动零
 题目：给定一个数组 nums，编写一个函数将所有 0 移动到数组的末尾，同时保持非零元素的相对顺序。
+``` java
+ //思路一
+class Solution {
+    public void moveZeroes(int[] nums) {
+        for (int i = 0; i < nums.length-1; i++) {
+            for (int j = 0; j <nums.length-i-1; j++) {
+                if (nums[j] == 0){
+                    int temp = nums[j+1];
+                    nums[j+1] = nums[j];
+                    nums[j] = temp;
+                }
+            }
+        }
+    }
+}
+//思路二：
+class Solution {
+   public void moveZeroes(int[] nums) {
+        int j = 0;
+        for (int i = 0; i < nums.length; i++) {
+            if (nums[i] != 0){
+                nums[j++] = nums[i];
+            }
+        }
+        for (int i = j; i < nums.length; i++) {
+            nums[i] = 0;
+        }
+    }
+}
+```
+思路一：类似于冒泡排序，遇到0就和下一个元素进行交换。
+思路二：双指针思路：思路一是挨个将0移动到最后面，思路二是考虑将非零的元素挨个往前移动，怎么挨个往前移动呢，我们首先利用一个i指针遍历数组，再拿一个指针j，这个指针作用是：当i指针遇到一个非零的元素时，将i处的值放到j处，也就是覆盖j处的值，同时j往后移动一位，这样当i遍历完成之后，就将数组中的所有非零元素放到的前n位，此时j的位置为n+1，我们只需要再遍历一遍，将j及j往后的元素置为0即可。
 
+## 2.4 找到数组中所有消失的数字
+题目：给你一个含 n 个整数的数组 nums ，其中 nums[i] 在区间 [1, n] 内。请你找出所有在 [1, n] 范围内但没有出现在 nums 中的数字，并以数组的形式返回结果。
+
+# 3 排序专题
 
 
  
