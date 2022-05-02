@@ -221,11 +221,89 @@ class Solution {
 思路一：类似于冒泡排序，遇到0就和下一个元素进行交换。
 思路二：双指针思路：思路一是挨个将0移动到最后面，思路二是考虑将非零的元素挨个往前移动，怎么挨个往前移动呢，我们首先利用一个i指针遍历数组，再拿一个指针j，这个指针作用是：当i指针遇到一个非零的元素时，将i处的值放到j处，也就是覆盖j处的值，同时j往后移动一位，这样当i遍历完成之后，就将数组中的所有非零元素放到的前n位，此时j的位置为n+1，我们只需要再遍历一遍，将j及j往后的元素置为0即可。
 
-## 2.4 找到数组中所有消失的数字
+## 2.4 找到数组中所有消失的数字（不额外开辟空间）
 题目：给你一个含 n 个整数的数组 nums ，其中 nums[i] 在区间 [1, n] 内。请你找出所有在 [1, n] 范围内但没有出现在 nums 中的数字，并以数组的形式返回结果。
+
+``` java
+//思路一：
+class Solution {
+    public List<Integer> findDisappearedNumbers(int[] nums) {
+        List<Integer> result = new ArrayList<>();
+        for (int i = 0; i < nums.length; i++) {
+            int  x = (nums[i] -1) % nums.length;
+            nums[x] = nums[x] + nums.length;
+        }
+        for (int i = 0; i < nums.length; i++) {
+            if (nums[i]<= nums.length){
+                result.add(i+1);
+            }
+        }
+        return result;
+    }
+}
+//思路二：
+class Solution {
+    public List<Integer> findDisappearedNumbers(int[] nums) {
+        List<Integer> res = new ArrayList<>();
+        int i = 0;
+        while (i < nums.length) {
+            if (nums[i] == i + 1) {
+                i++;
+                continue;
+            }
+            int idealIdx = nums[i] - 1;
+            if (nums[i] == nums[idealIdx]) {
+                i++;
+                continue;
+            }
+            int tmp = nums[i];
+            nums[i] = nums[idealIdx];
+            nums[idealIdx] = tmp;
+        }
+        for (int j = 0; j < nums.length; j++) {
+            if (nums[j] != j + 1) {
+                res.add(j + 1);
+            }
+        }
+        return res;
+    }
+}
+```
+
+思路一：如果可以额外开辟空间的话，这个题目将会变的很简单，我们可以将数组数据放进Set或者Map中，遍历从1到n，利用contains方法得出消失的数字。但是不能开辟新的空间，首先可以确定的是，数组的元素值在[1, n] 内，我们利用这一特性，每一个元素值-1后，充当数组的下标，我们将这些下标出的元素值进行修改，都增加n的大小，将数组中的元素值都修改后，消失的数字-1处的值一定是小于等于n的。但是上面的思路存在一个问题，我们在循环的过程中，增加n的操作后，有可能会出现数组越界的问题，所以我们的想一个办法，保证增加n后还是能定位到数组内而不至于越界。我们可以采用(nums[i]-1+n)%n和nums[i]-1是一样的值。对于第 i 个数字 nums[i]，位置 (nums[i] - 1) % n 的位置增加 n，这样不会覆盖原数组，因为 (nums[i] - 1) % n = (nums[i] - 1 + n) % n，这样如果最后遍历完数组，nums[i] 小于等于 n，就是数组中消失的数字。
+<img width="1078" alt="image" src="https://user-images.githubusercontent.com/53039828/166198959-52dd86da-3ba0-4c13-a5ee-a4afbf87eb39.png">
+
+思路二：我们可以将数组中的元素放到它应该在的位置上，什么是应该在的位置呢？就是num[i] = i+1。比如一个元素值为3，那它的下标值就为2。我们就对这个数组进行位置的重新摆放，摆放的思路：循环过程中，判断i处的值是不是i+1，如果是继续循环，不是的话，判断nums[i]-1处（也就是将要被换到那个位置处）的值是不是i+1，如果是，继续循环，不是的话，进行交换。
+<img width="814" alt="image" src="https://user-images.githubusercontent.com/53039828/166211500-a564c4cf-f8d5-45f4-92b4-4f6f77d9a3e6.png">
 
 ## 2.5 找到数组中的重复数字
 题目：在一个长度为 n 的数组 nums 里的所有数字都在 0～n-1 的范围内。数组中某些数字是重复的，但不知道有几个数字重复了，也不知道每个数字重复了几次。请找出数组中任意一个重复的数字
+``` java
+class Solution {
+    public int findRepeatNumber(int[] nums) {
+        int i = 0;
+        while(i < nums.length) {
+            if(nums[i] == i) {
+                i++;
+                continue;
+            }
+            if(nums[nums[i]] == nums[i]) return nums[i];
+            int temp = nums[i];
+            nums[i] = nums[temp];
+            nums[temp] = temp;
+
+        }
+        return -1;
+    }
+}
+```
+思路：
+利用额外的空间set结构，很容易做出来。此时的时间复杂度和空间复杂度都是O(n)。
+利用一种互换逻辑，可以将空间复杂度将至O(1)。
+题目中有关键点：“在一个长度为 n 的数组 nums 里的所有数字都在 0～n-1 的范围内”，这句话说明数组中的数值最大不会超过索引值，那我们可以试图将提供给我们的数组变成数组值与数组索引相同的数组。假设提供给我们的数组中不存在重复数字，那我们可以通过“循环遍历数据，先判断num[i]与i是否相同，相同的话继续进行循环，不同就将num[i]这个值放到索引为nums[i]处，将索引为nums[i]处的值放在索引为i处。（即进行num[i]与num[num[i]]的交换），然后判断放在索引为i处的值是否等于i，这个过程会不断的进行，交换之后就判断是不是相同，相同就继续循环，不同就再次进行交换，直到相同为止”的方式构建成组值与数组索引相同的数组，如果数组中不存在重复数据，利用上面的流程最终我们会构建出来数组值与数组索引相同的数组。那在交换两个位置值之前增加一个判断条件，判断要交换的两个位置的值是否一样;这样的话，如果存在重复的值，就一定能找出来。如下图所示：在第二次交换之前进行了一次比较发现相同，就返回了。
+<img width="444" alt="WX20220313-112648@2x" src="https://user-images.githubusercontent.com/53039828/158043962-ab8d3290-bd69-4b99-9f25-841a9448a3a5.png">
+
+
 
 # 3 排序专题
 
