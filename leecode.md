@@ -307,6 +307,44 @@ class Solution {
 
 
 # 3 排序专题
+<img width="737" alt="image" src="https://user-images.githubusercontent.com/53039828/166416209-3f735902-d6fa-4f69-a17d-fc2ba194810b.png">
+
+## 3.1 冒泡排序
+思想：对一个数组做循环，从头开始，按个比较两个相邻的数字，前者大于后者，则交换，在第一个遍循环做完之后，可以保证最大的数字放在了数组最后，这样再进行第二遍循环。将第二大的树放到数组底数第二个位置，直到所有数据排序完成。
+``` java
+public int[] bubbleSort(int[] arr){
+        for (int i = 0; i < arr.length-1; i++) {
+            for (int j = 0; j < arr.length - i-1; j++) {
+                if (arr[j] > arr[j+1]){
+                    int temp = arr[j];
+                    arr[j] = arr[j+1];
+                    arr[j+1] = temp;
+                }
+            }
+        }
+        return arr;
+    }
+```
+## 3.2 选择排序
+思想：给定数组：int[] arr,第一趟排序，在待排序的arr[0]~arr[n]中找出最小值及最小值对应的下标，最小值与arr[0]进行交换，第二趟循环，在待排序的arr[1]~arr[n]中找出最小值及最小值对应的下标，最小值与arr[1]进行交换，依次类推
+``` java
+public int[] bubbleSort(int[] arr){
+        for (int i = 0; i <arr.length; i++) {
+            int min = arr[i];
+            int minIndex = i;
+            for (int j = i; j < arr.length; j++) {
+                if (arr[j] <= min){
+                    min = arr[j];
+                    minIndex = j;
+                }
+            }
+            int temp = arr[i];
+            arr[i] = min;
+            arr[minIndex] = temp;
+        }
+        return arr;
+    }
+```
 
 
  
