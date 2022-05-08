@@ -427,6 +427,7 @@ public void mergeSort(int[] list){
 <img width="987" alt="image" src="https://user-images.githubusercontent.com/53039828/167285010-311dcb8d-8126-4473-bd98-a1b934270075.png">
 现在我们将第一轮“探测"结束后的序列，以6为分界点拆分成两个序列，左边的序列是“3 1 2 5 4”，右边的序列是“9 7 10 8”。接下来还需要分别处理这两个序列。因为6左边和右边的序列目前都还是很混乱的。不过不要紧，我们已经掌握了方法，接下来只要模拟刚才的方法分别处理6左边和右边的序列即可。
 ``` c++
+//思路一：
 void Quick_Sort(int *arr, int begin, int end){
     if(begin > end)
         return;
