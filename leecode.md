@@ -451,8 +451,7 @@ void Quick_Sort(int *arr, int begin, int end){
     Quick_Sort(arr, i+1, end);
 }
 ```
-
-
+思路二与思路一的区别在于：在第一轮的探测中，当右侧的j开始从右往左寻找的过程中，遇到第一个低于基准值的数字之后，就将这个数字复制到了基准值的坑位了（不用担心基准值被覆盖，因为以及提前记下了），此时j的位置变成了下一个坑位，等待着左侧i遇到第一个大于基准值的数字后，放在此位置。
 ``` java
 //思路二：
 public static void quickSort(int[] arr) {
@@ -481,7 +480,7 @@ public static void quickSort(int[] arr) {
         int x = arr[low];
 
         //使用循环实现分区操作
-        while(i<j){//5  8
+        while(i<j){
             //1.从右向左移动j，找到第一个小于基准值的值 arr[j]
             while(arr[j]>=x && i<j){
                 j--;
