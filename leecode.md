@@ -372,9 +372,141 @@ public int[] bubbleSort(int[] arr){
 If(list.lenght>1){
 } 
 ``` java
+public void mergeSort(int[] list){
+        if (list.length>1){
+            int[] half1 = new int[list.length/2];
+            int[] half2 = new int[list.length-list.length/2];
 
+            System.arraycopy(list,0,half1,0,half1.length);
+            mergeSort(half1);
+
+            System.arraycopy(list,list.length/2,half2,0,half2.length);
+            mergeSort(half2);
+
+            int[] temp = merge(half1,half2);
+            System.arraycopy(temp,0,list,0,temp.length);
+        }
+    }
+
+    private int[] merge(int[] half1, int[] half2) {
+        int[] temp = new int[half1.length+half2.length];
+        int index1 = 0;
+        int index2 = 0;
+
+        for (int i = 0; i < temp.length; i++) {
+            if (index1 >= half1.length){
+                temp[i] = half2[index2++];
+            }else if (index2 >= half2.length){
+                temp[i] = half1[index1++];
+            }else if(half1[index1] > half2[index2]){
+                temp[i] = half2[index2++];
+            }else {
+                temp[i] = half1[index1++];
+            }
+        }
+        return temp;
+    }
+```
+## 3.6 快速排序
+思想：
+假设对以下10个数进行快速排序：
+<img width="983" alt="image" src="https://user-images.githubusercontent.com/53039828/167284849-82a84e9a-f963-4dc7-8103-e17e2c900a04.png">
+我们先模拟快速排序的过程：首先，在这个序列中随便找一个数作为基准数，通常为了方便，以第一个数作为基准数
+<img width="984" alt="image" src="https://user-images.githubusercontent.com/53039828/167284865-65e05886-1335-49f1-a426-0a0c636f5271.png">
+在初始状态下，数字6在序列的第1位。我们的目标是将6挪到序列中间的某个位置，假设这个位置是k，现在就需要寻找这个k，并且以第k位为分界点，左边的数都≤ 6；右边的数都≥ 6.那么如何找到这个位置k呢？
+我们要知道，快速排序其实是冒泡排序的一种改进，冒泡排序每次对相邻的两个数进行比较，这显然是一种比较浪费时间的。
+而快速排序是分别从两端开始”探测”的，先从右往左找一个小于6的数，再从左往右找一个大于6的数，然后交换他们。这里可以用两个变量i和j,分别指向序列最左边和最右边。我们为这两个变量起个好听的名字“哨兵i”和“哨兵j”。刚开始的时候让哨兵i指向序列的最左边，指向数字6。让哨兵j指向序列的最右边，指向数字8。
+<img width="976" alt="image" src="https://user-images.githubusercontent.com/53039828/167284910-8865e18a-b47e-46f3-b37c-6feb43ab1077.png">
+首先哨兵j开始出动。因为此处设置的基准数是最左边的数，所以需要让哨兵j 先出动，这一点非常重要。哨兵j一步一步地向左挪动（即j = j − 1 ），直到找到一个小于6的数停下来。接下来哨兵i 再一步一步向右挪动（即i = i + 1 ），直到找到一个数大于6的数停下来。最后哨兵j停在了数字5面前，哨兵i停在了数字7面前。
+<img width="980" alt="image" src="https://user-images.githubusercontent.com/53039828/167284958-89863ebe-d712-4f40-b69d-a9a3b6a74db3.png">
+现在交换哨兵$i$和哨兵$j$所指向的元素的值。交换之后的序列如下。
+<img width="973" alt="image" src="https://user-images.githubusercontent.com/53039828/167284980-4bca0e2c-01d2-42f6-9bdc-a954175c12b3.png">
+到此，第一次交换结束。接下来开始哨兵j继续向左挪动（再友情提醒，每次必须是哨兵j先出发）。他发现了4 < 6停下来。哨兵i也继续向右挪动的，他发现了9 > 6 ，停下来。此时再次进行交换，交换之后的序列如下。
+<img width="978" alt="image" src="https://user-images.githubusercontent.com/53039828/167285000-34760bef-c848-4dce-b5a2-f1c84e116f82.png">
+第二次交换结束。哨兵j 继续向左挪动，他发现了3 < 6 又停下来。哨兵i 继续向右移动，此时哨兵i 和哨兵j 相遇了，哨兵i 和哨兵j都走到3面前。说明此时“探测”结束。我们将基准数6和3进行交换。交换之后的序列如下。
+<img width="987" alt="image" src="https://user-images.githubusercontent.com/53039828/167285010-311dcb8d-8126-4473-bd98-a1b934270075.png">
+现在我们将第一轮“探测"结束后的序列，以6为分界点拆分成两个序列，左边的序列是“3 1 2 5 4”，右边的序列是“9 7 10 8”。接下来还需要分别处理这两个序列。因为6左边和右边的序列目前都还是很混乱的。不过不要紧，我们已经掌握了方法，接下来只要模拟刚才的方法分别处理6左边和右边的序列即可。
+``` c++
+void Quick_Sort(int *arr, int begin, int end){
+    if(begin > end)
+        return;
+    int tmp = arr[begin];
+    int i = begin;
+    int j = end;
+    while(i != j){
+        while(arr[j] >= tmp && j > i)
+            j--;
+        while(arr[i] <= tmp && j > i)
+            i++;
+        if(j > i){
+            int t = arr[i];
+            arr[i] = arr[j];
+            arr[j] = t;
+        }
+    }
+    arr[begin] = arr[i];
+    arr[i] = tmp;
+    Quick_Sort(arr, begin, i-1);
+    Quick_Sort(arr, i+1, end);
+}
 ```
 
+
+``` java
+//思路二：
+public static void quickSort(int[] arr) {
+        int low = 0;
+        int high = arr.length-1;
+        quickSort(arr,low,high);
+    }
+    private static void quickSort(int[] arr, int low, int high) {
+        //递归结束条件
+        if(low < high){
+            //分区操作，将一个数组分成两个分区，返回分区界限索引
+            int index = partition(arr,low,high);
+            //对左分区进行快排
+            quickSort(arr,low,index-1);
+            //对右分区进行快排
+            quickSort(arr,index+1,high);
+        }
+    }
+    
+    private static int partition(int[] arr, int low, int high) {
+        //指定左指针i和右指针j
+        int i = low;
+        int j= high;
+
+        //将第一个数作为基准值。挖坑
+        int x = arr[low];
+
+        //使用循环实现分区操作
+        while(i<j){//5  8
+            //1.从右向左移动j，找到第一个小于基准值的值 arr[j]
+            while(arr[j]>=x && i<j){
+                j--;
+            }
+            //2.将右侧找到小于基准数的值加入到左边的（坑）位置， 左指针想中间移动一个位置i++
+            if(i<j){
+                arr[i] = arr[j];
+                i++;
+            }
+            //3.从左向右移动i，找到第一个大于等于基准值的值 arr[i]
+            while(arr[i]<x && i<j){
+                i++;
+            }
+            //4.将左侧找到的打印等于基准值的值加入到右边的坑中，右指针向中间移动一个位置 j--
+            if(i<j){
+                arr[j] = arr[i];
+                j--;
+            }
+        }
+
+        //使用基准值填坑，这就是基准值的最终位置
+        arr[i] = x;//arr[j] = y;
+        //返回基准值的位置索引
+        return i; //return j;
+    }
+```
 
 
 
